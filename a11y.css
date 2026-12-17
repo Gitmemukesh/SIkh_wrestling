@@ -1,0 +1,26 @@
+/* Accessibility and touch-screen tweaks. Loaded last so it wins over the other stylesheets. */
+
+/* Focus ring: navy on light backgrounds, saffron on dark ones.
+   Saffron on white is too faint to see, which is why the old ring didn't pass. */
+:focus-visible{outline:3px solid var(--neela);outline-offset:3px}
+.site-header :focus-visible,
+.hero :focus-visible,
+.page-hero :focus-visible,
+.section--navy :focus-visible,
+.site-footer :focus-visible{outline-color:var(--kesri)}
+
+/* Plan picker on the Join page: ring the whole option, not just the little radio button */
+@supports selector(:has(*)){
+	.plan:has(:focus-visible){outline:3px solid var(--neela);outline-offset:3px}
+	.plan :focus-visible{outline:0}
+}
+
+/* Show which page you're on in the menu */
+.menu [aria-current="page"],
+.menu .current-menu-item > a{box-shadow:inset 0 -3px 0 var(--kesri)}
+
+/* Bigger tap targets for small links (phones) */
+.menu a,
+.more,
+.social a,
+.foot-grid a{display:inline-block;padding:.45rem 0}
